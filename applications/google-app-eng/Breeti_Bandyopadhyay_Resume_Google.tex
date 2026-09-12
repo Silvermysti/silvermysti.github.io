@@ -1,0 +1,203 @@
+%-------------------------
+% Jake's Resume Template
+% Author: Jake Gutierrez
+% Based off: https://github.com/jakeryang/resume
+% License: MIT
+%------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.5in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{#1 \vspace{-2pt}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-9pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-7pt}}
+
+%-------------------------------------------
+\begin{document}
+
+%-----------HEADING-----------
+\begin{center}
+    \textbf{\Huge \scshape Breeti Bandyopadhyay} \\ \vspace{1pt}
+    \small
+    88904\,72117 $|$
+    \href{mailto:bandybreeti@gmail.com}{bandybreeti@gmail.com} $|$
+    \href{https://linkedin.com/in/breeti}{linkedin.com/in/breeti} $|$
+    \href{https://github.com/Silvermysti}{github.com/Silvermysti} $|$
+    \href{https://silvermysti.github.io}{silvermysti.github.io}
+\end{center}
+
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Shiv Nadar University}{Greater Noida, UP}
+      {B.Tech Computer Science and Engineering}{2024 -- Expected 2028}
+      \resumeItemListStart
+        \resumeItem{\textbf{CGPA: 9.25} $\cdot$ Pursuing a minor in Mathematics.}
+        \resumeItem{Dean's List (2024/25): ranked in the top 10\% of the Computer Science cohort.}
+        \resumeItem{\textbf{Relevant Coursework:} Data Structures \& Algorithms, Object-Oriented Programming, Database Management Systems, Operating Systems.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Birla Balika Vidyapeeth}{Pilani, Rajasthan}
+      {Secondary and Senior Secondary (CBSE)}{2021 -- 2024}
+      \resumeItemListStart
+        \resumeItem{Class X: \textbf{97.6\%} $|$ Class XII: \textbf{97\%}}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Tech Mahindra}{May 2026 -- Jul 2026}
+      {Full-Stack Dev Intern}{NSEZ Noida}
+      \resumeItemListStart
+        \resumeItem{Built an internal after-sales business application that turns the company's own warranty policy and parts pricing into deterministic decision logic, so routine claims clear automatically and only high-value or fraud-flagged ones reach a human reviewer.}
+        \resumeItem{Designed the \textbf{REST API} (FastAPI) and \textbf{relational schema} (SQLAlchemy over PostgreSQL) behind four \textbf{role-based portals} for customers, dealers, managers, and admins; shipped the front end in \textbf{Next.js / TypeScript} and containerised the stack with \textbf{Docker Compose}, covered by 40 pytest tests.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {BITS Pilani, 5G Use Case Lab}{Jun 2025 -- Jul 2025}
+      {Research Intern}{Pilani, Rajasthan}
+      \resumeItemListStart
+        \resumeItem{Reproduced a peer-reviewed IEEE result end-to-end on a 19.5 GB signal dataset, adding a label-free confidence gate that lifted effective accuracy to \textbf{90\%} on answered inputs; handled data larger than RAM with memory-mapped I/O.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+
+      \resumeProjectHeading
+          {\textbf{Hephaestus} $|$ \emph{Iterative Code Performance Optimiser}}{}
+          \resumeItemListStart
+            \resumeItem{Three-service application: a \textbf{Go} HTTP server, a \textbf{Python} profiling service reading live hardware counters via Linux \texttt{perf}, and a SvelteKit front end over Supabase, communicating over an internal HTTP API.}
+            \resumeItem{Applies one optimisation at a time until code reaches within 5\% of theoretical CPU peak, scoring each attempt (70\% runtime / 20\% IPC / 10\% cache-miss rate) and automatically rolling back changes that don't help; \textbf{containerised} for x86\_64, arm64, wasm32, and riscv64.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{SmartPlate} $|$ \emph{Role-Based Canteen Management System}}{}
+          \resumeItemListStart
+            \resumeItem{Full-stack business application with five role-based dashboards (customer, chef, employee, supplier, manager) over a \textbf{FastAPI REST API} with \textbf{JWT} role-based access control gating every endpoint.}
+            \resumeItem{Kept business logic in \textbf{MySQL stored procedures} invoked via \texttt{callproc} rather than raw SQL in application code, and surfaced custom \texttt{SIGNAL} constraint errors as clean HTTP 400 responses, so the database enforces the rules and the API reports them.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Spore} $|$ \emph{Autonomous Warehouse Robot Fleet} $\cdot$ \emph{team}}{}
+          \resumeItemListStart
+            \resumeItem{Authored the four \textbf{JSON Schemas} forming the wire contract between four independently built services, so each team coded against a frozen interface; also wrote the map generator behind it (881-node, 952-edge floor-plan graph). Fleet coordinates over \textbf{gRPC / Protobuf} in \textbf{Docker}.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Reversible H\textsubscript{2} Storage in 2D Holey Graphyne} $|$ \emph{Published, Int. J. Hydrogen Energy}}{}
+          \resumeItemListStart
+            \resumeItem{Co-authored a study identifying a hydrogen-storage material reaching \textbf{$\sim$14 wt\% capacity}, more than double the U.S. DOE target (IF: 8.3); DOI: \href{https://doi.org/10.1016/j.ijhydene.2025.150044}{\underline{10.1016/j.ijhydene.2025.150044}}.}
+          \resumeItemListEnd
+
+    \resumeSubHeadingListEnd
+
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+      \textbf{Languages:} Java, Python, C / C++, SQL, TypeScript / JavaScript \\
+      \textbf{Web \& Data:} REST APIs, FastAPI, MySQL, React, Next.js $\cdot$ Git, Docker, Linux \\
+      \textbf{AI \& ML:} LangGraph, RAG, TensorFlow / Keras, NumPy / pandas, OpenCV, VASP
+    }}
+ \end{itemize}
+
+
+%-----------COURSES AND CERTIFICATIONS-----------
+\section{Courses \& Certifications}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+      \textbf{\underline{LinkedIn CoachIn Program} (2026):} Selected among the top 100 women engineering students nationwide for intensive mentorship in DSA, problem-solving, and tech career preparation. \\
+      \textbf{Machine Learning Specialization} (DeepLearning.AI \& Stanford University): supervised learning, advanced learning algorithms, unsupervised learning, recommenders, and reinforcement learning. \\
+      \textbf{AWS Academy Graduate:} Cloud Architecting $\cdot$ Cloud Foundations. \textbf{IBM:} Introduction to Software Engineering.
+    }}
+ \end{itemize}
+
+
+%-----------HONOURS AND ACHIEVEMENTS-----------
+\section{Honours \& Achievements}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+      \textbf{State Topper, Rajasthan:} KAMP NASTA 2023 --- 1st in state out of 500,000+ participants. \\
+      \textbf{HackData SNU:} 3rd place, Shiv Nadar University's flagship national-level hackathon. \\
+      \textbf{School Rank 2:} Class XII (CBSE), Birla Balika Vidyapeeth.
+    }}
+ \end{itemize}
+
+%-------------------------------------------
+\end{document}

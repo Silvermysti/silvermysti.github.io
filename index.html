@@ -545,8 +545,36 @@
         <div class="page" id="page-projects">
           <div class="proj-grid">
 
-            <!-- LEFT COLUMN: Hephaestus, ReferIn, Ori, 5G, Iris -->
+            <!-- LEFT COLUMN: Spore, Hephaestus, ReferIn, Ori, 5G, Iris -->
             <div class="proj-col">
+              <div class="proj-card">
+                <div class="proj-top">
+                  <div class="proj-title-row">
+                    <div class="proj-title">Spore: Autonomous Warehouse Robot Fleet</div>
+                    <span class="proj-badge">team</span>
+                  </div>
+                  <div class="proj-icons"><a href="https://github.com/lalitm1004/spore" target="_blank"><span class="ico"><svg width="1em" height="1em"><use href="#ico-github"/></svg></span></a></div>
+                </div>
+                <div class="proj-desc">A warehouse robot fleet simulated end to end, from the floor plan down to the motor control loop. Ten robots share an 881-node QR-coded warehouse map, elect their own region leaders over gRPC with no broker or central server, reserve floor nodes from each other to avoid collisions, and follow lines in a Webots physics simulation. My part: the warehouse map generator and the shared JSON schemas every tier speaks.</div>
+                <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">gRPC</span><span class="proj-tag">Protobuf</span><span class="proj-tag">JSON Schema</span><span class="proj-tag">Docker</span><span class="proj-tag">Webots</span><span class="proj-tag">FastAPI</span><span class="proj-tag">Distributed Systems</span><span class="proj-tag">SIPP</span><span class="proj-tag">pytest</span></div>
+                <details class="research-more">
+                  <summary>Read full details</summary>
+                  <div class="research-more-body">
+                    <div class="rm-h">My contribution</div>
+                    <p>I built the warehouse layout generator and the shared schemas that form the contract between every tier. The generator emits a deterministic 120 m &times; 70 m fulfilment-centre floor plan as a JSON graph, 881 nodes and 952 edges with a QR node every 200 cm, plus an SVG rendering, using the Python standard library only. Nodes are typed by function: pass-through, transfer, parking bay, charging bay and yield spur. I also wrote the four JSON Schemas that define the wire contract (warehouse map, QR code, robot-to-network, network-to-robot), typed cargo ids as UUIDs, and consolidated the floor from 14 construction-order zones into 7 functional regions grouped by material flow rather than by build step.</p>
+                    <div class="rm-h">The system</div>
+                    <p>Four tiers, each a separate project with its own contract. An operator places a cargo order in the control plane (&ldquo;collect at node A, deliver to node B&rdquo;), which hands it to the fleet over gRPC and deliberately knows nothing about regions or leaders. The network layer runs one process per robot: it discovers region-mates, elects a leader, keeps a live roster, follows robots as they cross regions, and routes each job to the nearest free bot. A companion process holds the map and turns a named node into a compass bearing. The firmware process runs the IR line sensors, motors and camera at 62.5 Hz with no network code at all.</p>
+                    <div class="rm-h">Coordination without a server</div>
+                    <p>Pure gRPC over one flat network, no broker, no service registry, no central coordinator. Each region uses a star topology through its leader; bots only talk to each other during an election. Leadership is decided by a bully election weighted by health, battery buckets and hysteresis, and rotates to a free follower on a tenure timer. Split-brain between two claimed leaders is detected and resolved through leader-to-leader heartbeats. A gRPC interceptor enforces a &ldquo;virtual network&rdquo; policy: which service each role is allowed to call at all.</p>
+                    <div class="rm-h">Planning and collision avoidance</div>
+                    <p>The planning package uses safe-interval path planning, a search that treats each node as a set of time windows rather than a single occupied or free flag. Robots publish reserved time windows for the nodes on their route, and a claim is held from the moment a robot starts entering a node until it is fully inside the next one. That deliberate one-traversal overlap is what makes node-only reservations sufficient: two robots trying to swap across an edge both claim both endpoints, so the conflict shows up as an ordinary interval overlap rather than needing separate edge bookkeeping. Congestion costs, hysteresis and a yielding policy sit around the search.</p>
+                    <div class="rm-h">Design rules the team held to</div>
+                    <p>Left and right never cross the network wire. The network names a place and the robot derives the bearing itself, because both halves already hold the map and a direction on the wire would be a second, weaker description of the same geometry. No robot gets a privileged sensor: ground truth lives only in a separate supervisor process, so there is no GPS or compass to quietly lean on and make the localisation claim worthless. The lidar is a reflex that may slow, stop or reverse a robot, but nothing it sees is allowed to reach a router.</p>
+                    <div class="rm-h">Simulation and testing</div>
+                    <p>The fleet runs in Webots with generated QR marker textures on the floor, driven by Docker Compose, one container per robot and one for the simulator. Testing is layered: fast in-process unit and protocol tests that need no Docker, then container-level chaos scenarios that kill leaders, pause processes, partition the network and force migrations against real containers on a private bridge network. Around 70 tests in the network layer alone, with further suites for planning, reservations, odometry, PID control and the line estimator.</p>
+                  </div>
+                </details>
+              </div>
               <div class="proj-card">
                 <div class="proj-top">
                   <div class="proj-title-row">

@@ -1,0 +1,71 @@
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.5in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\pdfgentounicode=1
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10pt}
+
+\begin{document}
+
+%-----------HEADING-----------
+\begin{center}
+    \textbf{\Huge \scshape Breeti Bandyopadhyay} \\ \vspace{1pt}
+    \small
+    88904\,72117 $|$
+    \href{mailto:bandybreeti@gmail.com}{bandybreeti@gmail.com} $|$
+    \href{https://linkedin.com/in/breeti}{linkedin.com/in/breeti} $|$
+    \href{https://github.com/Silvermysti}{github.com/Silvermysti} $|$
+    \href{https://silvermysti.github.io}{silvermysti.github.io}
+\end{center}
+
+\vspace{4pt}
+
+\small
+
+September 12, 2026
+
+Respected Google Hiring Team,
+
+I am writing to apply for the Application Engineering Intern role in Bengaluru. Most student projects are built so that the interesting part is the clever part. The work I am proudest of goes the other way: the rules that the business actually depends on are written somewhere plain, where a person can read them, check them, and change them later without touching anything clever. That habit is what drew me to this role, because internal business applications live or die on exactly that.
+
+At Tech Mahindra I built an internal after-sales application that decides whether an automotive warranty claim clears automatically, gets flagged for fraud, or goes to a manager. I could have handed every judgment to the model. Instead I translated the company's own warranty policy and parts pricing into deterministic code and used the model only where genuine judgment was needed, so every automated payout can be traced back to the clause it came from. I designed the REST API and the relational schema behind it, built four role-based portals for customers, dealers, managers, and admins, and containerised the whole stack so it comes up with one command. The engineering that mattered there was not the model. It was turning a real business process into something auditable.
+
+The same instinct shows up in two other projects. In SmartPlate, a canteen management system with five role-based dashboards, I kept the business logic in MySQL stored procedures and let the database enforce its own constraints, surfacing them through the API as clean errors rather than reimplementing the rules in application code. In Spore, a warehouse robot fleet built with three teammates, my contribution was the set of JSON Schemas that froze the interface between four independently developed services, plus the map generator behind them. Nobody had to read anybody else's code to integrate, which is the only reason four parts written separately ever came together.
+
+I have attached my resume with more detail on this and other work. I would welcome the chance to talk about how I could contribute to Google's internal engineering teams, and I thank you for considering my application.
+
+\vspace{8pt}
+Sincerely, \\
+Breeti Bandyopadhyay
+
+\end{document}

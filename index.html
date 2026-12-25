@@ -140,7 +140,7 @@
             <div class="about-h">Breeti <span>Bandyopadhyay</span></div>
             <div class="about-role">$ cse @ shiv nadar university · 2024–2028</div>
             <div class="about-bio">
-              <p>I'm a 2nd-year CS student (CGPA 9.25, Dean's List) who likes building things that actually run: <strong>LLM agent systems</strong>, machine-learning models, and the occasional computer-vision experiment.</p>
+              <p>I'm a 3rd-year CS student (CGPA 9.28, Dean's List) who likes building things that actually run: <strong>LLM agent systems</strong>, machine-learning models, and the occasional computer-vision experiment.</p>
               <p>Most recently I was a full-stack dev intern at <strong>Tech Mahindra</strong>, building multi-agent LLM pipelines. Before that I co-authored <strong>two computational-materials papers</strong> (Int. J. Hydrogen Energy, IF 8.3, and Surfaces &amp; Interfaces) and trained deep-learning models at a 5G research lab.</p>
               <p>Off the clock I ship side projects: <strong>17 public repos</strong> and counting. Always up for research and engineering opportunities.</p>
             </div>
@@ -162,7 +162,7 @@
               </div>
               <div class="rs-row-right">
                 <div class="rs-date">2024 – 2028</div>
-                <div class="rs-tag">CGPA 9.25</div>
+                <div class="rs-tag">CGPA 9.28</div>
               </div>
             </div>
             <div class="rs-bullets">
@@ -545,8 +545,40 @@
         <div class="page" id="page-projects">
           <div class="proj-grid">
 
-            <!-- LEFT COLUMN: Spore, Hephaestus, ReferIn, Ori, 5G, Iris -->
+            <!-- LEFT COLUMN: SunSure, Spore, Hephaestus, ReferIn, Ori, 5G, Iris -->
             <div class="proj-col">
+              <div class="proj-card">
+                <div class="proj-top">
+                  <div class="proj-title-row">
+                    <div class="proj-title">SunSure: Machine Learning for Odisha's Power Grid</div>
+                    <span class="proj-badge">team</span>
+                  </div>
+                </div>
+                <div class="proj-desc">Team entry for the Odisha Energy Innovation Hackathon 2027. One idea, a smarter power grid for Odisha, built across three separate problem statements, each with its own data, model and app:<br><strong>Problem 1:</strong> forecasting electricity demand on each feeder (a local power line).<br><strong>Problem 3:</strong> finding electricity losses and power theft.<br><strong>Problem 5:</strong> estimating how much power rooftop solar homes generate.<br>My part: I worked on all three problems. The code is private because the challenge data is under NDA.</div>
+                <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">PyTorch</span><span class="proj-tag">LightGBM</span><span class="proj-tag">PatchTST</span><span class="proj-tag">Polars</span><span class="proj-tag">DuckDB</span><span class="proj-tag">SHAP</span><span class="proj-tag">Streamlit</span><span class="proj-tag">Time-Series Forecasting</span><span class="proj-tag">pytest</span></div>
+                <details class="research-more">
+                  <summary>Read full details</summary>
+                  <div class="research-more-body">
+                    <div class="rm-h">Problem 1: Feeder demand forecasting</div>
+                    <p><strong>The question:</strong> how much energy will each 11 kV feeder draw in every 15-minute slot of the coming month?</p>
+                    <p><strong>What we built:</strong> five forecasting models (PatchTST, NLinear, MSTL, a similar-day average and a tuned analogue model). The final forecast is the median of the five, so one model's bad guess can't spoil the result. A planning desk app shows the forecasts.</p>
+                    <p><strong>Result:</strong> about 12% less error on held-out months than reusing the same slot from a week earlier, averaged over four month-long backtests. Months when the season changes remain the hardest.</p>
+                    <p><strong>Built with:</strong> Python, PyTorch, NeuralForecast, StatsForecast, Polars</p>
+                    <div class="rm-h">Problem 3: Loss reduction and power theft detection</div>
+                    <p><strong>The question:</strong> which feeders lose the most energy and money, and where should inspectors look?</p>
+                    <p><strong>What we built:</strong> one set of LightGBM models estimates how much of each feeder's energy is billed and paid for, then ranks feeders by loss. A second set predicts what kind of irregularity an inspection will find and ranks areas to visit. SHAP values give plain-language reasons for each feeder. Every ranking is for an officer to review, inspection results are shown by area and never by household, and nothing triggers an automatic penalty.</p>
+                    <p><strong>Result:</strong> error on billed energy of 15.3% on feeders the model had never seen, against 19.9% for a baseline using division medians.</p>
+                    <p><strong>Built with:</strong> Python, LightGBM, SHAP, DuckDB, Polars, Streamlit</p>
+                    <div class="rm-h">Problem 5: Rooftop solar generation estimation</div>
+                    <p><strong>The question:</strong> how much solar power did a home generate, judging only by its electricity bills?</p>
+                    <p><strong>What we built:</strong> a rule for bills from before the solar meter was fitted, then a LightGBM classifier that decides whether there was any generation, then a LightGBM regressor that estimates the solar used inside the home. The app maps the best areas for solar, checks an existing system, and works out whether installing one would pay off.</p>
+                    <p><strong>Result:</strong> error of 17.3% in cross-validation on homes kept out of training, against 30.8% for a simple export-ratio baseline.</p>
+                    <p><strong>Built with:</strong> Python, LightGBM, pandas, Streamlit</p>
+                    <div class="rm-h">How to read the scores</div>
+                    <p>Error means WAPE: total absolute error divided by the total actual amount. The three problems use different data, so their scores can't be compared with each other. These are the team's own validation scores, not official hackathon scores.</p>
+                  </div>
+                </details>
+              </div>
               <div class="proj-card">
                 <div class="proj-top">
                   <div class="proj-title-row">
@@ -860,7 +892,7 @@
             <div>
               <div class="tl-title">B.Tech Computer Science &amp; Engineering</div>
               <div class="tl-meta"><div class="tl-sub">Shiv Nadar University, Noida</div><div class="tl-date">2024 – 2028</div></div>
-              <div class="tl-desc">CGPA: 9.25 · Minor in Mathematics · Dean's List 2024–25, ranked top 10% of the CS cohort.</div>
+              <div class="tl-desc">CGPA: 9.28 · Minor in Mathematics · Dean's List 2024–25, ranked top 10% of the CS cohort.</div>
               <div class="tl-desc" style="margin-top:4px; font-size:0.85em; opacity:0.8;">Relevant coursework: Data Structures &amp; Algorithms · Object-Oriented Programming · Cloud Computing · Database Management Systems · Machine Learning through R</div>
             </div>
           </div>

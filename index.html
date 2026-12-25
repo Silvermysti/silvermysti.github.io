@@ -669,7 +669,7 @@
               </div>
             </div><!-- /proj-col left -->
 
-            <!-- RIGHT COLUMN: Warranty, Sidestep, SmartPlate, Face Recognition, Whack-a-Mole -->
+            <!-- RIGHT COLUMN: Warranty, Othello, Sidestep, SmartPlate, Face Recognition, Whack-a-Mole -->
             <div class="proj-col">
               <div class="proj-card">
                 <div class="proj-top">
@@ -694,6 +694,30 @@
                     <p>Frontend: Next.js · TypeScript · four role-based portals · SSE live agent monitor via EventSource</p>
                     <p>LLM providers: Groq (fast, recommended for demos) · DeepSeek (strong reasoning) · Ollama (local, zero cost)</p>
                     <p>Infrastructure: Docker Compose (Postgres + backend + frontend) · AWS-ready (ECS Fargate, RDS Aurora, S3, Cognito, SQS mapped)</p>
+                  </div>
+                </details>
+              </div>
+              <div class="proj-card">
+                <div class="proj-top">
+                  <div class="proj-title-row">
+                    <div class="proj-title">Othello Game-Playing AI</div>
+                    <span class="proj-badge">team</span>
+                  </div>
+                </div>
+                <div class="proj-desc">Classic game-playing AI built from scratch in Python for the board game Othello, then measured against the 2023 paper that solved the game on a supercomputer. Six engines share one fast board representation and play each other in timed tournaments, learned scoring models replace the hand-written one, and an exact solver checks the end of the paper's perfect game. Five-person project for the Artificial Intelligence course; I worked on the code and the report.</div>
+                <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">NumPy</span><span class="proj-tag">Alpha-Beta</span><span class="proj-tag">MTD(f)</span><span class="proj-tag">Multi-ProbCut</span><span class="proj-tag">Monte Carlo Tree Search</span><span class="proj-tag">Genetic Algorithm</span><span class="proj-tag">Neural Network</span><span class="proj-tag">unittest</span></div>
+                <details class="research-more">
+                  <summary>Read full details</summary>
+                  <div class="research-more-body">
+                    <div class="rm-h">The engines</div>
+                    <p>Random, greedy, alpha-beta, MTD(f), Multi-ProbCut and Monte Carlo Tree Search. The board is stored as a bitboard (each square is one bit of a number), which keeps move generation fast in plain Python. A transposition table remembers positions already searched, and iterative deepening means a move is always ready when time runs out.</p>
+                    <div class="rm-h">How much does clever search help?</div>
+                    <p>At six moves deep, plain minimax visited over a million positions on average. Alpha-beta with good move ordering visited about 3,500 and returned the same answer: roughly 300 times fewer.</p>
+                    <div class="rm-h">Learning to judge a position</div>
+                    <p>Gradient descent, hill climbing, tabu search, simulated annealing, a genetic algorithm and a neural network each learned from 149,500 self-play positions. They predicted the winner better than the hand-written scoring (about 76% against 63%), but did not play measurably better.</p>
+                    <p>Pattern tables, the approach behind the 1997 champion program Logistello, did. Trained on 40,000 self-play games, they won 92&ndash;93% of games against the hand-written scoring, and turned Multi-ProbCut from the weakest search engine (30%) into one of the strongest (69%) against alpha-beta using the same scoring.</p>
+                    <div class="rm-h">Checking the paper</div>
+                    <p>The paper shows that Othello is a draw with perfect play. The exact solver covered all 17 positions from 4 to 20 empty squares on the paper's perfect game, and every one was a draw. Repeating the paper's full search at this Python speed would take roughly 700,000 years on one processor core, which shows how much of that result came from scale.</p>
                   </div>
                 </details>
               </div>
